@@ -2,6 +2,10 @@ import com.replaymod.gradle.preprocess.PreprocessTask
 import gg.essential.gradle.multiversion.excludeKotlinDefaultImpls
 import gg.essential.gradle.multiversion.mergePlatformSpecifics
 import gg.essential.gradle.util.noServerRunConfigs
+import net.fabricmc.loom.LoomGradleExtension
+import net.fabricmc.loom.configuration.providers.minecraft.library.LibraryProcessor
+import net.fabricmc.loom.configuration.providers.minecraft.library.LibraryProcessorManager
+import net.fabricmc.loom.configuration.providers.minecraft.library.processors.LWJGL3UpgradeLibraryProcessor
 import net.fabricmc.loom.task.RemapJarTask
 import su.plo.crowdin.CrowdinParams
 import su.plo.voice.extension.expandMatching
@@ -27,6 +31,22 @@ group = "$group.client"
 base.archivesName.set("plasmovoice-${platform.loaderStr}-${platform.mcVersionStr}")
 
 loom.noServerRunConfigs()
+
+if (platform.mcVersion >= 260100) {
+    // todo: remove when https://github.com/FabricMC/fabric-loom/pull/1683 is merged into archloom
+    LoomGradleExtension.get(project).libraryProcessors.set(
+        LibraryProcessorManager.DEFAULT_LIBRARY_PROCESSORS.map { factory ->
+            LibraryProcessorManager.LibraryProcessorFactory { platform, context ->
+                val processor = factory.apply(platform, context)
+                if (processor !is LWJGL3UpgradeLibraryProcessor) return@LibraryProcessorFactory processor
+
+                object : LibraryProcessor(platform, context) {
+                    override fun getApplicationResult() = ApplicationResult.DONT_APPLY
+                }
+            }
+        }
+    )
+}
 
 // preprocessor's remap doesn't support 2.3.10+ kotlin
 configurations["remapKotlinCompilerClasspath"].resolutionStrategy
@@ -111,13 +131,6 @@ repositories {
             includeModule("net.neoforged", "testframework")
         }
     }
-
-    if (platform.mcVersion >= 260100) {
-        maven("https://repo.maven.apache.org/maven2/") {
-            name = "MavenCentralLWJGL"
-            content { includeGroup("org.lwjgl") }
-        }
-    }
 }
 
 dependencies {
@@ -152,10 +165,12 @@ dependencies {
             modRuntimeOnly("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
         }
 
-        val fabricPermissionsApi = "me.lucko:fabric-permissions-api:$fabricPermissionsApiVersion"
-        "include"(fabricPermissionsApi)
-        modImplementation(fabricPermissionsApi) {
-            isTransitive = false
+        if (fabricPermissionsApiVersion.isNotBlank()) {
+            val fabricPermissionsApi = "me.lucko:fabric-permissions-api:$fabricPermissionsApiVersion"
+            "include"(fabricPermissionsApi)
+            modImplementation(fabricPermissionsApi) {
+                isTransitive = false
+            }
         }
 
         modImplementation("me.shedaniel.cloth:cloth-config-fabric:$clothConfigVersion") {
