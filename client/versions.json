@@ -1,108 +1,115 @@
 [
-  {
-    "project": "26.4-fabric",
-    "mcVersion": 260400,
-    "mappings": null,
-    "parent": "26.3-fabric",
-    "extraMappings": "26.4-26.3.txt"
-  },
-  {
-    "project": "26.3-fabric",
-    "mcVersion": 260300,
-    "mappings": null,
-    "parent": "26.2-fabric",
-    "extraMappings": "26.3-26.2.txt"
-  },
-  {
-    "project": "26.3-neoforge",
-    "mcVersion": 260300,
-    "mappings": null,
-    "parent": "26.2-neoforge",
-    "extraMappings": "26.3-26.2.txt"
-  },
-  {
-    "project": "26.2-fabric",
-    "mcVersion": 260200,
-    "mappings": null,
-    "parent": "26.1-fabric",
-    "extraMappings": "26.2-26.1.txt"
-  },
-  {
-    "project": "26.2-neoforge",
-    "mcVersion": 260200,
-    "mappings": null,
-    "parent": "26.1-neoforge",
-    "extraMappings": "26.2-26.1.txt"
-  },
-  {
-    "project": "26.1-fabric",
-    "mcVersion": 260100,
-    "mappings": null,
-    "parent": "1.21.11-fabric",
-    "extraMappings": "26.1-1.21.11.txt"
-  },
-  {
-    "project": "26.1-neoforge",
-    "mcVersion": 260100,
-    "mappings": null,
-    "parent": "1.21.11-neoforge",
-    "extraMappings": "26.1-1.21.11.txt"
-  },
-  {
-    "project": "1.21.11-neoforge",
-    "mcVersion": 12111,
-    "mappings": "official",
-    "parent": "1.21.7-neoforge",
-    "extraMappings": "1.21.9-1.21.8.txt"
-  },
-  {
-    "project": "1.21.11-fabric",
-    "mcVersion": 12111,
-    "mappings": "official",
-    "parent": "1.21.6-fabric",
-    "extraMappings": "1.21.9-1.21.8.txt"
-  },
-  {
-    "project": "1.21.7-neoforge",
-    "mcVersion": 12106,
-    "mappings": "official",
-    "parent": "1.21.6-neoforge"
-  },
-  {
-    "project": "1.21.6-neoforge",
-    "mcVersion": 12106,
-    "mappings": "official",
-    "parent": "1.21.4-neoforge",
-    "extraMappings": "1.21.6-1.21.5.txt"
-  },
-  {
-    "project": "1.21.6-fabric",
-    "mcVersion": 12106,
-    "mappings": "official",
-    "parent": "1.21.4-fabric",
-    "extraMappings": "1.21.6-1.21.5.txt"
-  },
-  {
-    "project": "1.21.4-neoforge",
-    "mcVersion": 12104,
-    "mappings": "official",
-    "parent": "1.21.1-neoforge"
-  },
-  {
-    "project": "1.21.4-fabric",
-    "mcVersion": 12104,
-    "mappings": "official",
-    "parent": "1.21.1-fabric"
-  },
-  {
-    "project": "1.21.1-neoforge",
-    "mcVersion": 12101,
-    "mappings": "official",
-    "parent": "1.21.1-fabric"
-  },
-  {
-    "project": "1.21.1-fabric",
-    "mcVersion": 12101,
-    "mappings": "official"
-  }
+    {
+        "project": "26.4-fabric",
+        "mcVersion": 260400,
+        "mappings": null,
+        "parent": "26.3-fabric",
+        "extraMappings": "26.4-26.3.txt"
+    },
+    {
+        "project": "26.4-neoforge",
+        "mcVersion": 260400,
+        "mappings": null,
+        "parent": "26.3-neoforge",
+        "extraMappings": "26.4-26.3.txt"
+    },
+    {
+        "project": "26.3-fabric",
+        "mcVersion": 260300,
+        "mappings": null,
+        "parent": "26.2-fabric",
+        "extraMappings": "26.3-26.2.txt"
+    },
+    {
+        "project": "26.3-neoforge",
+        "mcVersion": 260300,
+        "mappings": null,
+        "parent": "26.2-neoforge",
+        "extraMappings": "26.3-26.2.txt"
+    },
+    {
+        "project": "26.2-fabric",
+        "mcVersion": 260200,
+        "mappings": null,
+        "parent": "26.1-fabric",
+        "extraMappings": "26.2-26.1.txt"
+    },
+    {
+        "project": "26.2-neoforge",
+        "mcVersion": 260200,
+        "mappings": null,
+        "parent": "26.1-neoforge",
+        "extraMappings": "26.2-26.1.txt"
+    },
+    {
+        "project": "26.1-fabric",
+        "mcVersion": 260100,
+        "mappings": null,
+        "parent": "1.21.11-fabric",
+        "extraMappings": "26.1-1.21.11.txt"
+    },
+    {
+        "project": "26.1-neoforge",
+        "mcVersion": 260100,
+        "mappings": null,
+        "parent": "1.21.11-neoforge",
+        "extraMappings": "26.1-1.21.11.txt"
+    },
+    {
+        "project": "1.21.11-neoforge",
+        "mcVersion": 12111,
+        "mappings": "official",
+        "parent": "1.21.7-neoforge",
+        "extraMappings": "1.21.9-1.21.8.txt"
+    },
+    {
+        "project": "1.21.11-fabric",
+        "mcVersion": 12111,
+        "mappings": "official",
+        "parent": "1.21.6-fabric",
+        "extraMappings": "1.21.9-1.21.8.txt"
+    },
+    {
+        "project": "1.21.7-neoforge",
+        "mcVersion": 12106,
+        "mappings": "official",
+        "parent": "1.21.6-neoforge"
+    },
+    {
+        "project": "1.21.6-neoforge",
+        "mcVersion": 12106,
+        "mappings": "official",
+        "parent": "1.21.4-neoforge",
+        "extraMappings": "1.21.6-1.21.5.txt"
+    },
+    {
+        "project": "1.21.6-fabric",
+        "mcVersion": 12106,
+        "mappings": "official",
+        "parent": "1.21.4-fabric",
+        "extraMappings": "1.21.6-1.21.5.txt"
+    },
+    {
+        "project": "1.21.4-neoforge",
+        "mcVersion": 12104,
+        "mappings": "official",
+        "parent": "1.21.1-neoforge"
+    },
+    {
+        "project": "1.21.4-fabric",
+        "mcVersion": 12104,
+        "mappings": "official",
+        "parent": "1.21.1-fabric"
+    },
+    {
+        "project": "1.21.1-neoforge",
+        "mcVersion": 12101,
+        "mappings": "official",
+        "parent": "1.21.1-fabric"
+    },
+    {
+        "project": "1.21.1-fabric",
+        "mcVersion": 12101,
+        "mappings": "official"
+    }
 ]
