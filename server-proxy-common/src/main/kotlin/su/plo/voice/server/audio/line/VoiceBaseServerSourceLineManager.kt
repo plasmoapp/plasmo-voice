@@ -11,6 +11,7 @@ import su.plo.voice.api.server.player.VoicePlayer
 import su.plo.voice.proto.data.audio.line.SourceLine
 import su.plo.voice.proto.data.audio.line.VoiceSourceLine
 import su.plo.voice.proto.packets.tcp.clientbound.ClientPacketTcpHandler
+import su.plo.voice.proto.packets.tcp.clientbound.SourceLineRegisterPacket
 import su.plo.voice.proto.packets.tcp.clientbound.SourceLineUnregisterPacket
 import java.util.Optional
 import java.util.UUID
@@ -120,6 +121,12 @@ abstract class VoiceBaseServerSourceLineManager<T : BaseServerSourceLine>(
             ).also { line ->
                 line.playerSetManager?.let { voiceServer.eventBus.register(voiceServer, it) }
                 lineById[line.id] = line
+
+                voiceServer.playerManager.players
+                    .filter { it.hasVoiceChat() }
+                    .forEach { player ->
+                        player.sendPacket(SourceLineRegisterPacket(line.getSourceLineForPlayer(player)))
+                    }
             }
         }
     }
