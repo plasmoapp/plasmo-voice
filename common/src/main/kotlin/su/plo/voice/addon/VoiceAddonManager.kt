@@ -150,7 +150,7 @@ class VoiceAddonManager(
         if (addonInstance is AddonInitializer) {
             try {
                 addonInstance.onAddonShutdown()
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 logger.warn(
                     "Failed to shutdown addon {} v{} by {}",
                     addon.id,
@@ -158,7 +158,6 @@ class VoiceAddonManager(
                     addon.authors.joinToString(", "),
                     e
                 )
-                return
             }
         }
 
