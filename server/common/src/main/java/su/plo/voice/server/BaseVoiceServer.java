@@ -195,6 +195,10 @@ public abstract class BaseVoiceServer extends BaseVoice implements PlasmoVoiceSe
             this.luckPermsListener = null;
         }
 
+        stopUdpServer();
+
+        super.onShutdown();
+
         if (muteStorage != null) {
             try {
                 muteStorage.close();
@@ -203,8 +207,6 @@ public abstract class BaseVoiceServer extends BaseVoice implements PlasmoVoiceSe
                 e.printStackTrace();
             }
         }
-
-        stopUdpServer();
 
         // cleanup
         requestScheduler.clear();
@@ -218,7 +220,6 @@ public abstract class BaseVoiceServer extends BaseVoice implements PlasmoVoiceSe
         this.config = null;
 
         eventBus.unregister(this);
-        super.onShutdown();
     }
 
     public void loadConfig(boolean reload) {
