@@ -2,3 +2,6 @@ com.mojang.blaze3d.pipeline.RenderPipeline com.mojang.renderpearl.api.pipeline.R
 com.mojang.blaze3d.vertex.VertexFormat com.mojang.renderpearl.api.vertex.VertexFormat
 com.mojang.blaze3d.vertex.VertexFormatElement com.mojang.renderpearl.api.vertex.VertexFormatElement
 net.minecraft.network.chat.FormattedText visitUnbounded() visit()
+
+net.neoforged.neoforge.client.event.RegisterHudLayersEvent net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+net.neoforged.neoforge.client.gui.VanillaHudLayers net.neoforged.neoforge.client.gui.VanillaGuiLayers
