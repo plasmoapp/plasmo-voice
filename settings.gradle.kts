@@ -31,7 +31,7 @@ pluginManagement {
     }
 
     plugins {
-        val egtVersion = "0.8.6-SNAPSHOT"
+        val egtVersion = "0.8.7-SNAPSHOT"
         id("gg.essential.defaults") version egtVersion
         id("gg.essential.multi-version.root") version egtVersion
     }

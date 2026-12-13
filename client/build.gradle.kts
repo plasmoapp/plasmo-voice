@@ -32,22 +32,6 @@ base.archivesName.set("plasmovoice-${platform.loaderStr}-${platform.mcVersionStr
 
 loom.noServerRunConfigs()
 
-if (platform.mcVersion >= 260100) {
-    // todo: remove when https://github.com/FabricMC/fabric-loom/pull/1683 is merged into archloom
-    LoomGradleExtension.get(project).libraryProcessors.set(
-        LibraryProcessorManager.DEFAULT_LIBRARY_PROCESSORS.map { factory ->
-            LibraryProcessorManager.LibraryProcessorFactory { platform, context ->
-                val processor = factory.apply(platform, context)
-                if (processor !is LWJGL3UpgradeLibraryProcessor) return@LibraryProcessorFactory processor
-
-                object : LibraryProcessor(platform, context) {
-                    override fun getApplicationResult() = ApplicationResult.DONT_APPLY
-                }
-            }
-        }
-    )
-}
-
 // preprocessor's remap doesn't support 2.3.10+ kotlin
 configurations["remapKotlinCompilerClasspath"].resolutionStrategy
     .force("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.3.10")
