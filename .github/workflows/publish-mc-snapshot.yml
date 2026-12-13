@@ -51,7 +51,7 @@ jobs:
       contents: read
 
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         project: ${{ fromJson(needs.detect.outputs.projects) }}
 
