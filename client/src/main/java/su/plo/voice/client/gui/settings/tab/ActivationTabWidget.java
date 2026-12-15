@@ -177,13 +177,12 @@ public final class ActivationTabWidget extends AbstractHotKeysTabWidget {
         ConfigClientActivation activationConfig = config.getActivations().getActivation(activation.getName())
                 .orElseThrow(() -> new IllegalStateException("Activation config is empty"));
 
-        IntConfigEntry activationDistance = serverConfig.getActivationDistance(activation.getId())
-                .orElseThrow(() -> new IllegalStateException("Activation distance config is empty"));
-
         CompositeColumnWidget category = addCategory(McTextComponent.translatable(activation.getTranslation()));
         category.add(createActivationType(activation, activationConfig, canInherit));
         category.add(createActivationButton((VoiceClientActivation) activation));
         if (activation.getDistances().size() > 0) {
+            IntConfigEntry activationDistance = serverConfig.getActivationDistance(activation.getId())
+                    .orElseThrow(() -> new IllegalStateException("Activation distance config is empty"));
             category.add(createDistance(activation, activationDistance));
         }
     }
