@@ -14,9 +14,9 @@ pluginManagement {
     includeBuild("build-logic")
 
     repositories {
+        mavenCentral()
         gradlePluginPortal()
         mavenLocal()
-        mavenCentral()
         google()
 
         maven("https://jitpack.io/")

@@ -14,6 +14,9 @@ runs:
         21
         25
 
+  - name: Set up Maven Central mirror
+    uses: plasmoapp/actions/.github/actions/setup-maven-central-mirror@main
+
   - name: Setup Gradle
     uses: gradle/actions/setup-gradle@v6.3.0
     with:
