@@ -1,6 +1,4 @@
 ### Client
-- Fixed crash at startup on NeoForge `26.4.0.6-beta` and newer.
-
-### Server
-- Fixed newly registered source lines not being sent to already connected players.
-- Fixed server config, activations, source lines and mutes not available for addons at `onAddonShutdown`.
+- Fixed crash when player joins the world on NeoForge `26.4.1.4-beta` and newer.
+  - NeoForge 26.4 build now only supports `26.4.1+`.
+- Fixed activations tab sometimes being empty when proximity activation is not registered or registered after other activations.
